@@ -1,0 +1,1180 @@
+/* Terminal OS Portfolio - Additional Styles */
+/* Author: Suhasini Singyan */
+/* Version: 2.1.0 */
+
+/* Additional Animations */
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(0, 255, 136, 0.3); }
+    50% { box-shadow: 0 0 30px rgba(0, 255, 136, 0.6); }
+}
+
+/* Enhanced Terminal Styling */
+.terminal-header {
+    /* transition: all 0.3s ease; */
+    position: relative;
+    z-index: 10;
+    visibility: visible;
+    opacity: 1;
+    display: block;
+}
+
+.terminal-header:hover {
+    box-shadow: 0 8px 25px rgba(0, 255, 136, 0.4);
+    border-color: var(--terminal-text);
+    visibility: visible;
+    opacity: 1;
+    display: block;
+}
+
+/* Enhanced Navigation Items */
+.nav-item {
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--terminal-text), var(--terminal-secondary));
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.nav-item:hover::after {
+    transform: scaleX(1);
+}
+
+/* Enhanced Skill Bars */
+.skill-progress {
+    position: relative;
+    overflow: hidden;
+}
+
+.skill-progress::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+/* Enhanced Project Cards */
+.project-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.project-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.project-card:hover::before {
+    left: 100%;
+}
+
+/* Enhanced Timeline */
+.timeline-marker {
+    position: relative;
+    overflow: hidden;
+}
+
+.timeline-marker::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    background: var(--terminal-accent);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    animation: pulse 2s infinite;
+}
+
+/* Enhanced Interactive Demos */
+.interactive-demo {
+    position: relative;
+    overflow: hidden;
+}
+
+.interactive-demo::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent, rgba(0, 255, 136, 0.1), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+}
+
+.interactive-demo:hover::before {
+    transform: translateX(100%);
+}
+
+/* Enhanced Form Styling */
+.form-input:focus {
+    transform: scale(1.02);
+}
+
+.submit-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.submit-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.submit-btn:hover::before {
+    left: 100%;
+}
+
+/* Enhanced Floating Action Buttons */
+.fab {
+    position: relative;
+    overflow: hidden;
+}
+
+.fab::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s ease, height 0.3s ease;
+}
+
+.fab:hover::before {
+    width: 100%;
+    height: 100%;
+}
+
+/* Enhanced Code Blocks */
+.code-block {
+    position: relative;
+    overflow: hidden;
+}
+
+.code-block::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 20px;
+    height: 20px;
+    background: linear-gradient(45deg, transparent 50%, var(--terminal-text) 50%);
+    opacity: 0.3;
+}
+
+/* Enhanced Matrix Background */
+#matrix-bg {
+    filter: blur(0.5px);
+}
+
+/* Enhanced Boot Screen */
+#boot-screen {
+    background: radial-gradient(circle, #000 0%, #0a0e27 100%);
+}
+
+#boot-text {
+    text-shadow: 0 0 10px var(--terminal-text);
+}
+
+#ascii-art {
+    filter: drop-shadow(0 0 20px var(--terminal-text));
+}
+
+/* Enhanced Terminal Content */
+.terminal-content {
+    position: relative;
+}
+
+.terminal-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--terminal-text), transparent);
+    opacity: 0.3;
+}
+
+/* Enhanced Section Headers */
+.section-header {
+    position: relative;
+    overflow: hidden;
+}
+
+.section-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.section-header:hover::before {
+    left: 100%;
+}
+
+/* Enhanced Stat Boxes */
+.stat-box {
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent, rgba(0, 255, 136, 0.05), transparent);
+    transform: rotate(45deg) translateX(-100%);
+    transition: transform 0.6s ease;
+}
+
+.stat-box:hover::before {
+    transform: rotate(45deg) translateX(100%);
+}
+
+/* Enhanced Tech Tags */
+.tech-tag {
+    position: relative;
+    overflow: hidden;
+}
+
+.tech-tag::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.3s ease;
+}
+
+.tech-tag:hover::before {
+    left: 100%;
+}
+
+/* Enhanced Cursor */
+.cursor {
+    position: relative;
+}
+
+.cursor::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--terminal-text);
+    animation: cursorGlow 1s ease-in-out infinite alternate;
+}
+
+@keyframes cursorGlow {
+    from { box-shadow: 0 0 5px var(--terminal-text); }
+    to { box-shadow: 0 0 20px var(--terminal-text); }
+}
+
+/* Enhanced Loading Animation */
+.loading-dots::after {
+    content: '';
+    animation: loadingDots 1.5s infinite;
+}
+
+@keyframes loadingDots {
+    0%, 20% { content: ''; }
+    40% { content: '.'; }
+    60% { content: '..'; }
+    80%, 100% { content: '...'; }
+}
+
+/* Missing Animation Keyframes */
+@keyframes fadeOut {
+    0% { 
+        opacity: 1; 
+        transform: scale(1);
+    }
+    100% { 
+        opacity: 0; 
+        transform: scale(0.95);
+    }
+}
+
+@keyframes fadeIn {
+    0% { 
+        opacity: 0; 
+        transform: scale(0.95);
+    }
+    100% { 
+        opacity: 1; 
+        transform: scale(1);
+    }
+}
+
+/* Notification Styling */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--terminal-accent);
+    color: #000;
+    padding: 10px 20px;
+    border-radius: 6px;
+    z-index: 1000;
+    animation: slideInRight 0.3s ease-out;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 500;
+}
+
+@keyframes slideInRight {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+/* Package Installation Simulation - Inside Terminal */
+.boot-content {
+    margin-bottom: 20px;
+}
+
+.package-install {
+    margin: 20px 0;
+    max-width: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--terminal-border);
+    border-radius: 6px;
+    padding: 15px;
+    font-family: 'JetBrains Mono', monospace;
+    opacity: 0;
+    animation: fadeInUp 0.8s ease-out 1s forwards;
+}
+
+.install-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--terminal-border);
+}
+
+.package-name {
+    color: var(--terminal-text);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.package-version {
+    color: var(--terminal-accent);
+    font-size: 12px;
+    background: rgba(78, 205, 196, 0.1);
+    padding: 3px 6px;
+    border-radius: 3px;
+    border: 1px solid var(--terminal-accent);
+}
+
+.install-progress {
+    margin-bottom: 20px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 6px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 8px;
+    border: 1px solid var(--terminal-border);
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--terminal-accent), var(--terminal-text));
+    width: 0%;
+    animation: progressFill 3s ease-out 2s forwards;
+    border-radius: 2px;
+}
+
+.progress-text {
+    color: var(--terminal-secondary);
+    font-size: 12px;
+    text-align: center;
+}
+
+.install-logs {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.log-line {
+    color: var(--terminal-secondary);
+    font-size: 11px;
+    padding: 3px 0;
+    opacity: 0;
+    animation: logLineAppear 0.5s ease-out forwards;
+}
+
+.log-line:nth-child(1) { animation-delay: 2.5s; }
+.log-line:nth-child(2) { animation-delay: 3s; }
+.log-line:nth-child(3) { animation-delay: 3.5s; }
+.log-line:nth-child(4) { animation-delay: 4s; }
+.log-line:nth-child(5) { animation-delay: 4.5s; }
+.log-line:nth-child(6) { animation-delay: 5s; }
+
+/* Enhanced ASCII Art Styling - Inside Terminal */
+#ascii-art {
+    font-size: 10px;
+    white-space: pre;
+    opacity: 0;
+    animation: asciiArtAppear 1s ease-out 6s forwards;
+    text-align: center;
+    color: var(--terminal-text);
+    text-shadow: 0 0 8px var(--terminal-text);
+    margin: 20px 0;
+    line-height: 1.1;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 15px;
+    border-radius: 6px;
+    border: 1px solid var(--terminal-border);
+}
+
+/* Enhanced Boot Text - Inside Terminal */
+#boot-text {
+    font-size: 16px;
+    color: var(--terminal-text);
+    text-align: center;
+    margin-bottom: 15px;
+    opacity: 0;
+    animation: fadeIn 1s ease-out 0.5s forwards;
+    font-weight: 600;
+    text-shadow: 0 0 10px var(--terminal-text);
+}
+
+/* Portfolio Content Styling */
+.portfolio-content {
+    opacity: 0;
+    animation: fadeIn 1s ease-out 7s forwards;
+}
+
+/* Enhanced Scrollbar */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--terminal-bg);
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--terminal-text), var(--terminal-secondary));
+    border-radius: 6px;
+    border: 2px solid var(--terminal-bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--terminal-accent), var(--terminal-text));
+}
+
+/* Enhanced Mobile Responsiveness */
+@media (max-width: 768px) {
+    .terminal-header {
+        margin: 10px;
+        font-size: 14px;
+        visibility: visible;
+        opacity: 1;
+        display: block;
+    }
+    
+    .nav-menu {
+        gap: 15px;
+    }
+    
+    .nav-item {
+        padding: 8px 16px;
+        font-size: 14px;
+    }
+    
+    .content-section {
+        margin: 20px 10px;
+    }
+    
+    .section-content {
+        padding: 20px;
+    }
+    
+    .about-grid {
+        gap: 20px;
+    }
+    
+    .stat-box {
+        padding: 15px;
+    }
+    
+    .stat-number {
+        font-size: 1.5em;
+    }
+    
+    .skills-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .project-card {
+        margin-bottom: 20px;
+    }
+    
+    .timeline-item {
+        padding-left: 60px;
+    }
+    
+    .timeline-marker {
+        left: 15px;
+        width: 16px;
+        height: 16px;
+    }
+    
+    .fab-container {
+        right: 15px;
+        bottom: 80px;
+    }
+    
+    .fab {
+        width: 50px;
+        height: 50px;
+        font-size: 18px;
+    }
+    
+    .terminal-input {
+        padding: 10px 15px;
+        bottom: 40px;
+    }
+    
+    #command-input {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    #ascii-art {
+        font-size: 6px;
+        line-height: 1.2;
+    }
+    
+    .terminal-title {
+        font-size: 12px;
+    }
+    
+    .section-title {
+        font-size: 16px;
+    }
+    
+    .stat-number {
+        font-size: 1.3em;
+    }
+    
+    .skill-category h3 {
+        font-size: 16px;
+    }
+    
+    .project-header {
+        font-size: 14px;
+        padding: 12px;
+    }
+    
+    .timeline-content h3 {
+        font-size: 16px;
+    }
+    
+    .timeline-content h4 {
+        font-size: 14px;
+    }
+}
+
+/* Print Styles */
+@media print {
+    #boot-screen,
+    #matrix-bg,
+    .terminal-input,
+    .fab-container,
+    .nav-menu {
+        display: none !important;
+    }
+    
+    .content-section {
+        display: block !important;
+        page-break-inside: avoid;
+    }
+    
+    body {
+        background: white !important;
+        color: black !important;
+    }
+    
+    .terminal-header,
+    .content-section {
+        border: 1px solid #ccc !important;
+        box-shadow: none !important;
+    }
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+    :root {
+        --terminal-bg: #000000;
+        --terminal-text: #ffffff;
+        --terminal-accent: #ff0000;
+        --terminal-secondary: #00ffff;
+        --terminal-warning: #ffff00;
+        --terminal-border: #ffffff;
+    }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .matrix-bg {
+        animation: none !important;
+    }
+}
+
+/* Focus Styles for Accessibility */
+.nav-item:focus,
+.fab:focus,
+.submit-btn:focus,
+.form-input:focus {
+    outline: 2px solid var(--terminal-text);
+    outline-offset: 2px;
+}
+
+/* Selection Styles */
+::selection {
+    background: var(--terminal-text);
+    color: var(--terminal-bg);
+}
+
+::-moz-selection {
+    background: var(--terminal-text);
+    color: var(--terminal-bg);
+}
+
+.command-output {
+    color: var(--terminal-warning);
+    margin-left: 20px;
+    margin-bottom: 15px;
+    padding: 10px 15px;
+    background: rgba(255, 230, 109, 0.1);
+    border-left: 3px solid var(--terminal-warning);
+    border-radius: 0 4px 4px 0;
+    font-family: 'JetBrains Mono', monospace;
+    line-height: 1.6;
+}
+
+/* Welcome Message Styling */
+.welcome-message {
+    color: var(--terminal-secondary);
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(78, 205, 196, 0.3);
+    text-align: center;
+}
+
+/* Enhanced Prompt Styling */
+.prompt {
+    color: var(--terminal-secondary);
+    margin-right: 10px;
+    font-weight: 500;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.prompt::before {
+    content: '[';
+    color: var(--terminal-accent);
+}
+
+.prompt::after {
+    content: ']';
+    color: var(--terminal-accent);
+}
+
+/* Enhanced Command Line Styling */
+.command-line {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    animation: slideUp 0.5s ease-out;
+    padding: 5px 0;
+}
+
+.command-line:hover {
+    background: rgba(0, 255, 136, 0.05);
+    border-radius: 4px;
+    padding: 5px 10px;
+    margin-left: -10px;
+    margin-right: -10px;
+}
+
+/* Enhanced Terminal Input Styling */
+.terminal-input {
+    position: relative;
+    overflow: hidden;
+}
+
+.terminal-input::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.1), transparent);
+    transition: left 0.6s ease;
+}
+
+.terminal-input:hover::before {
+    left: 100%;
+}
+
+.terminal-input .input-line {
+    position: relative;
+    z-index: 10;
+}
+
+.terminal-input #command-input {
+    background: transparent;
+    border: none;
+    color: var(--terminal-text);
+    font-family: inherit;
+    font-size: 14px;
+    flex: 1;
+    outline: none;
+    margin-left: 10px;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.terminal-input #command-input:focus {
+    background: rgba(0, 255, 136, 0.1);
+    box-shadow: inset 0 0 0 1px var(--terminal-text);
+}
+
+.terminal-input #command-input::placeholder {
+    color: rgba(0, 255, 136, 0.6);
+    font-style: italic;
+}
+
+/* QR Code Section - Positioned outside main flow */
+.qr-section {
+    position: fixed;
+    bottom: 160px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 150;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    width: 100%;
+    max-width: 600px;
+    padding: 10px;
+    box-sizing: border-box;
+    pointer-events: none;
+}
+
+.qr-container {
+    display: flex;
+    gap: 20px;
+    pointer-events: auto;
+}
+
+.qr-item {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--terminal-border);
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    transition: all 0.3s ease;
+    box-shadow: var(--glow);
+    min-width: 120px;
+}
+
+.qr-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 255, 136, 0.4);
+    border-color: var(--terminal-text);
+}
+
+.qr-code {
+    width: 80px;
+    height: 80px;
+    background: #fff;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.qr-item:hover .qr-code {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.qr-placeholder {
+    font-size: 32px;
+    color: var(--terminal-bg);
+}
+
+.qr-label {
+    font-size: 11px;
+    color: var(--terminal-secondary);
+    opacity: 0.9;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Mobile responsive for QR codes */
+@media (max-width: 768px) {
+    .qr-section {
+        bottom: 140px;
+        max-width: 100%;
+        padding: 5px;
+    }
+    
+    .qr-container {
+        gap: 15px;
+    }
+    
+    .qr-item {
+        padding: 12px;
+        min-width: 100px;
+    }
+    
+    .qr-code {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .qr-placeholder {
+        font-size: 24px;
+    }
+    
+    .qr-label {
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .qr-section {
+        bottom: 120px;
+    }
+    
+    .qr-container {
+        gap: 10px;
+    }
+    
+    .qr-item {
+        padding: 10px;
+        min-width: 80px;
+    }
+    
+    .qr-code {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .qr-placeholder {
+        font-size: 20px;
+    }
+    
+    .qr-label {
+        font-size: 9px;
+    }
+}
+
+/* Status Bar Styling */
+.status-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid var(--terminal-border);
+    padding: 8px 20px;
+    z-index: 250;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--terminal-secondary);
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.status-left {
+    color: var(--terminal-text);
+    font-weight: 500;
+}
+
+.status-right {
+    color: var(--terminal-accent);
+    font-weight: 500;
+}
+
+/* Adjust terminal input position to account for status bar */
+.terminal-input {
+    bottom: 40px;
+}
+
+/* Command Input Styling */
+.command-line input[type="text"] {
+    background: transparent;
+    border: none;
+    color: var(--terminal-text);
+    font-family: inherit;
+    font-size: 14px;
+    flex: 1;
+    outline: none;
+    margin-left: 10px;
+    padding: 5px 8px;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+.command-line input[type="text"]:focus {
+    background: rgba(0, 255, 136, 0.1);
+    box-shadow: inset 0 0 0 1px var(--terminal-text);
+}
+
+.command-line input[type="text"]::placeholder {
+    color: rgba(0, 255, 136, 0.6);
+    font-style: italic;
+}
+
+/* Loading Dots */
+.loading-dots {
+    display: inline-block;
+    margin-left: 10px;
+}
+
+.loading-dots::after {
+    content: '';
+    animation: loadingDots 1.5s infinite;
+}
+
+@keyframes loadingDots {
+    0%, 20% { content: ''; }
+    40% { content: '.'; }
+    60% { content: '..'; }
+    80%, 100% { content: '...'; }
+}
+
+/* Progress Bar Animation */
+@keyframes progressFill {
+    0% { width: 0%; }
+    100% { width: 100%; }
+}
+
+/* Log Line Animation */
+@keyframes logLineAppear {
+    0% { 
+        opacity: 0; 
+        transform: translateX(-20px);
+    }
+    100% { 
+        opacity: 1; 
+        transform: translateX(0);
+    }
+}
+
+/* ASCII Art Animation */
+@keyframes asciiArtAppear {
+    0% { 
+        opacity: 0; 
+        transform: scale(0.8) translateY(20px);
+    }
+    100% { 
+        opacity: 1; 
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Quick Boot Sequence Styling */
+.boot-content {
+    margin-bottom: 20px;
+}
+
+.typing-command {
+    color: var(--terminal-text);
+    font-family: 'JetBrains Mono', monospace;
+    margin-left: 10px;
+}
+
+.cursor {
+    background: var(--terminal-text);
+    width: 8px;
+    height: 18px;
+    margin-left: 5px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+/* NPM Output Styling */
+.npm-output {
+    margin: 20px 0;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--terminal-border);
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.npm-line {
+    color: var(--terminal-secondary);
+    font-size: 12px;
+    padding: 3px 0;
+    opacity: 0;
+    animation: npmLineAppear 0.3s ease-out forwards;
+}
+
+.npm-line:nth-child(1) { animation-delay: 3.5s; }
+.npm-line:nth-child(2) { animation-delay: 3.8s; }
+.npm-line:nth-child(3) { animation-delay: 4.1s; }
+.npm-line:nth-child(4) { animation-delay: 4.4s; }
+.npm-line:nth-child(5) { animation-delay: 4.7s; }
+.npm-line:nth-child(6) { animation-delay: 5s; }
+
+@keyframes npmLineAppear {
+    0% { 
+        opacity: 0; 
+        transform: translateX(-20px);
+    }
+    100% { 
+        opacity: 1; 
+        transform: translateX(0);
+    }
+}
+
+/* Terminal Session Styling */
+.terminal-session {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 400px;
+}
+
+.boot-content {
+    margin-bottom: 20px;
+    flex-shrink: 0;
+}
+
+.command-history {
+    flex: 1;
+    margin-bottom: 20px;
+    min-height: 100px;
+}
+
+/* Command History Items */
+.command-history .command-line {
+    margin-bottom: 10px;
+    padding: 5px 0;
+}
+
+.command-history .command-output {
+    margin-left: 20px;
+    margin-bottom: 15px;
+    padding: 10px 15px;
+    background: rgba(255, 230, 109, 0.1);
+    border-left: 3px solid var(--terminal-warning);
+    border-radius: 0 4px 4px 0;
+    font-family: 'JetBrains Mono', monospace;
+    line-height: 1.6;
+    color: var(--terminal-warning);
+}
+
+
+
+/* Terminal Content Full Height */
+.terminal-content {
+    padding: 20px;
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+}

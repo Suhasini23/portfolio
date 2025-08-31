@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suhasini Singyan - Terminal OS</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap');
+        
+        :root {
+            --terminal-bg: #0a0e27;
+            --terminal-text: #00ff88;
+            --terminal-accent: #ff6b6b;
+            --terminal-secondary: #4ecdc4;
+            --terminal-warning: #ffe66d;
+            --terminal-border: #1a1f3a;
+            --glass-bg: rgba(26, 31, 58, 0.8);
+            --glow: 0 0 20px rgba(0, 255, 136, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--terminal-bg);
+            color: var(--terminal-text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Matrix Rain Background */
+        #matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        /* Boot Screen */
+        #boot-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            color: var(--terminal-text);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            /* animation: fadeOut 1s ease-in-out 4s forwards; */
+        }
+
+        #boot-text {
+            font-size: 14px;
+            margin-bottom: 20px;
+            opacity: 0;
+            width: 100%;
+            /* animation: typewriter 10s steps(40) 0.5s forwards; */
+        }
+
+        #ascii-art {
+            font-size: 14px;
+            white-space: pre;
+            opacity: 0;
+            animation: glitchIn 1s ease-in-out 2.5s forwards;
+            text-align: center;
+        }
+
+        @keyframes typewriter {
+            from { width: 0; opacity: 1; }
+            to { width: 100%; opacity: 1; }
+        }
+
+        @keyframes glitchIn {
+            0% { opacity: 0; transform: translateX(-10px); }
+            20% { opacity: 0.5; transform: translateX(10px); }
+            40% { opacity: 0.8; transform: translateX(-5px); }
+            60% { opacity: 0.9; transform: translateX(5px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes fadeOut {
+            to { opacity: 0; visibility: hidden; }
+        }
+
+        /* Main Interface */
+        #main-interface {
+            opacity: 1;
+            animation: none;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Header Terminal */
+        .terminal-header {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--terminal-border);
+            border-radius: 8px;
+            margin: 20px;
+            box-shadow: var(--glow);
+            animation: slideDown 0.8s ease-out 0.5s both;
+            position: relative;
+            z-index: 10;
+        }
+
+        .terminal-title-bar {
+            background: linear-gradient(90deg, var(--terminal-accent), var(--terminal-secondary));
+            padding: 8px 15px;
+            border-radius: 7px 7px 0 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .terminal-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn.close { background: #ff5f56; }
+        .btn.minimize { background: #ffbd2e; }
+        .btn.maximize { background: #27ca3f; }
+
+        .btn:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 10px currentColor;
+        }
+
+        .terminal-title {
+            flex: 1;
+            text-align: center;
+            font-weight: 500;
+            color: #000;
+        }
+
+        .terminal-content {
+            padding: 20px;
+            min-height: 200px;
+        }
+
+        .prompt {
+            color: var(--terminal-secondary);
+            margin-right: 10px;
+        }
+
+        .command-line {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        .cursor {
+            background: var(--terminal-text);
+            width: 8px;
+            height: 18px;
+            animation: blink 1s infinite;
+            margin-left: 5px;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Navigation Menu */
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-item {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--terminal-border);
+            border-radius: 6px;
+            padding: 10px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--glow);
+            border-color: var(--terminal-text);
+        }
+
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .nav-item:hover::before {
+            left: 100%;
+        }
+
+        /* Content Sections */
+        .content-section {
+            margin: 30px 20px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--terminal-border);
+            border-radius: 8px;
+            display: none;
+            animation: windowOpen 0.5s ease-out;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes windowOpen {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .section-header {
+            background: linear-gradient(90deg, var(--terminal-border), var(--terminal-bg));
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--terminal-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-title {
+            font-weight: 700;
+            color: var(--terminal-text);
+            text-shadow: 0 0 10px var(--terminal-text);
+        }
+
+        .section-content {
+            padding: 30px;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .stat-box {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid var(--terminal-text);
+            border-radius: 6px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-box:hover {
+            transform: scale(1.05);
+            box-shadow: var(--glow);
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: 700;
+            color: var(--terminal-accent);
+            display: block;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-category {
+            background: rgba(78, 205, 196, 0.1);
+            border: 1px solid var(--terminal-secondary);
+            border-radius: 6px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(78, 205, 196, 0.3);
+        }
+
+        .skill-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            padding: 5px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .skill-bar {
+            width: 100px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 3px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--terminal-text), var(--terminal-secondary));
+            border-radius: 3px;
+            transition: width 2s ease-out;
+            animation: progressGlow 2s ease-out;
+        }
+
+        @keyframes progressGlow {
+            0% { width: 0; box-shadow: none; }
+            100% { box-shadow: 0 0 10px var(--terminal-text); }
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--terminal-border);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 0 20px 40px rgba(0, 255, 136, 0.2);
+            border-color: var(--terminal-text);
+        }
+
+        .project-header {
+            background: linear-gradient(135deg, var(--terminal-accent), var(--terminal-secondary));
+            padding: 15px;
+            color: #000;
+            font-weight: 700;
+        }
+
+        .project-content {
+            padding: 20px;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .tech-tag {
+            background: rgba(0, 255, 136, 0.2);
+            border: 1px solid var(--terminal-text);
+            border-radius: 4px;
+            padding: 4px 8px;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .tech-tag:hover {
+            background: var(--terminal-text);
+            color: var(--terminal-bg);
+            transform: scale(1.1);
+        }
+
+        /* Experience Timeline */
+        .timeline {
+            position: relative;
+            margin: 30px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: linear-gradient(180deg, var(--terminal-text), var(--terminal-secondary));
+            box-shadow: 0 0 10px var(--terminal-text);
+        }
+
+        .timeline-item {
+            margin: 30px 0;
+            padding-left: 80px;
+            position: relative;
+            opacity: 0;
+            transform: translateX(-50px);
+            animation: timelineSlide 0.8s ease-out forwards;
+        }
+
+        .timeline-item:nth-child(even) {
+            animation-delay: 0.2s;
+        }
+
+        .timeline-item:nth-child(odd) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes timelineSlide {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .timeline-marker {
+            position: absolute;
+            left: 20px;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            background: var(--terminal-accent);
+            border-radius: 50%;
+            border: 3px solid var(--terminal-bg);
+            box-shadow: 0 0 15px var(--terminal-accent);
+        }
+
+        .timeline-content {
+            background: var(--glass-bg);
+            border: 1px solid var(--terminal-border);
+            border-radius: 8px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            border-color: var(--terminal-text);
+            box-shadow: var(--glow);
+        }
+
+        /* Terminal Input */
+        .terminal-input {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-top: 1px solid var(--terminal-border);
+            padding: 15px 20px;
+            z-index: 200;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .input-line {
+            display: flex;
+            align-items: center;
+        }
+
+        #command-input {
+            background: transparent;
+            border: none;
+            color: var(--terminal-text);
+            font-family: inherit;
+            font-size: 14px;
+            flex: 1;
+            outline: none;
+            margin-left: 10px;
+        }
+
+        #command-input::placeholder {
+            color: rgba(0, 255, 136, 0.5);
+        }
+
+        /* Floating Action Buttons */
+        .fab-container {
+            position: fixed;
+            right: 30px;
+            bottom: 200px;
+            z-index: 200;
+        }
+
+        .fab {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--terminal-accent), var(--terminal-secondary));
+            border-radius: 50%;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .fab:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.5);
+        }
+
+        /* Glitch Effect */
+        .glitch {
+            position: relative;
+            display: inline-block;
+        }
+
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .glitch::before {
+            animation: glitch-1 0.5s infinite;
+            color: var(--terminal-accent);
+            z-index: -1;
+        }
+
+        .glitch::after {
+            animation: glitch-2 0.5s infinite;
+            color: var(--terminal-secondary);
+            z-index: -2;
+        }
+
+        @keyframes glitch-1 {
+            0%, 14%, 15%, 49%, 50%, 99%, 100% { transform: translate(0); }
+            15%, 49% { transform: translate(-2px, -1px); }
+        }
+
+        @keyframes glitch-2 {
+            0%, 20%, 21%, 62%, 63%, 99%, 100% { transform: translate(0); }
+            21%, 62% { transform: translate(2px, 1px); }
+        }
+
+        /* Contact Form */
+        .contact-form {
+            display: grid;
+            gap: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--terminal-border);
+            border-radius: 4px;
+            padding: 15px;
+            color: var(--terminal-text);
+            font-family: inherit;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--terminal-text);
+            box-shadow: var(--glow);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--terminal-accent), var(--terminal-secondary));
+            border: none;
+            border-radius: 6px;
+            padding: 15px 30px;
+            color: #000;
+            font-family: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .about-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-menu {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            #ascii-art {
+                font-size: 8px;
+            }
+            
+            .terminal-header {
+                margin: 10px;
+                position: relative;
+                z-index: 10;
+            }
+            
+            .fab-container {
+                right: 15px;
+                bottom: 180px;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Code Block Styling */
+        .code-block {
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid var(--terminal-border);
+            border-radius: 6px;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'JetBrains Mono', monospace;
+            overflow-x: auto;
+            position: relative;
+        }
+
+        .code-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, var(--terminal-text), transparent);
+            animation: scanline 2s infinite;
+        }
+
+        @keyframes scanline {
+            0%, 100% { transform: translateX(-100%); }
+            50% { transform: translateX(100%); }
+        }
+
+        /* Loading Animation */
+        .loading-dots::after {
+            content: '';
+            animation: dots 1.5s infinite;
+        }
+
+        @keyframes dots {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60%, 100% { content: '...'; }
+        }
+
+        /* Particle Effect */
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--terminal-text);
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        /* Window Controls */
+        .window-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #000;
+            font-size: 12px;
+        }
+
+        .help-text {
+            color: var(--terminal-secondary);
+            font-size: 12px;
+            margin-top: 20px;
+            opacity: 0.8;
+        }
+
+        /* Interactive Elements */
+        .interactive-demo {
+            background: rgba(0, 0, 0, 0.9);
+            border: 1px solid var(--terminal-text);
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .interactive-demo:hover {
+            border-color: var(--terminal-accent);
+            box-shadow: 0 0 30px rgba(255, 107, 107, 0.3);
+        }
+
+        .demo-placeholder {
+            text-align: center;
+            color: var(--terminal-secondary);
+        }
+
+        .demo-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--terminal-text);
+        }
+
+        /* Terminal Prompt Styling */
+        .terminal-prompt {
+            color: var(--terminal-secondary);
+        }
+
+        .user-input {
+            color: var(--terminal-text);
+        }
+
+        .command-output {
+            color: var(--terminal-warning);
+            margin-left: 20px;
+            margin-bottom: 10px;
+        }
+
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--terminal-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--terminal-text);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--terminal-accent);
+        }
+
+        /* QR Code Section */
+        .qr-section {
+            position: fixed;
+            bottom: 100px; /* Adjust as needed */
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            width: 100%;
+            max-width: 800px; /* Adjust as needed */
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        .qr-container {
+            display: flex;
+            gap: 20px;
+        }
+
+        .qr-item {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--terminal-border);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: var(--glow);
+        }
+
+        .qr-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.5);
+        }
+
+        .qr-code {
+            width: 100px;
+            height: 100px;
+            background: #fff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .qr-placeholder {
+            font-size: 40px;
+            color: var(--terminal-text);
+        }
+
+        .qr-label {
+            font-size: 12px;
+            color: var(--terminal-secondary);
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <!-- Matrix Rain Background -->
+    <canvas id="matrix-bg"></canvas>
+
+
+
+    <!-- Main Interface -->
+    <div id="main-interface">
+        <!-- Header Terminal -->
+        <div class="terminal-header">
+            <div class="terminal-title-bar">
+                <div class="terminal-buttons">
+                    <div class="btn close"></div>
+                    <div class="btn minimize"></div>
+                    <div class="btn maximize"></div>
+                </div>
+                <div class="terminal-title">suhasini@portfolio:~$</div>
+                <div class="window-controls">
+                    <span>⚡ System Ready</span>
+                </div>
+            </div>
+            <div class="terminal-content">
+                <!-- Single Terminal Session with Boot Content and Command History -->
+                <div id="terminal-session" class="terminal-session">
+                    <!-- Boot Sequence Content (Always visible) -->
+                    <div id="boot-content" class="boot-content">
+                        <!-- Command Line -->
+                        <div class="command-line">
+                            <span class="prompt">[suhasini@portfolio]~$</span>
+                            <span id="typing-command" class="typing-command"></span>
+                            <span class="cursor"></span>
+                        </div>
+                        
+                        <!-- NPM Output -->
+                        <div id="npm-output" class="npm-output" style="display: none;">
+                            <div class="npm-line">📦 Installing suhasini-portfolio@latest...</div>
+                            <div class="npm-line">🔍 Resolving dependencies...</div>
+                            <div class="npm-line">📥 Downloading portfolio-core v2.1.0...</div>
+                            <div class="npm-line">⚡ Optimizing performance...</div>
+                            <div class="npm-line">🎨 Loading UI components...</div>
+                            <div class="npm-line">🚀 Portfolio ready! Starting Suhasini...</div>
+                        </div>
+
+                        <!-- ASCII Art -->
+                        <div id="ascii-art" style="display: none;">
+███████╗██╗   ██╗██╗  ██╗ █████╗ ███████╗██╗███╗   ██╗██╗
+██╔════╝██║   ██║██║  ██║██╔══██╗██╔════╝██║████╗  ██║██║
+███████╗██║   ██║███████║███████║███████╗██║██╔██╗ ██║██║
+╚════██║██║   ██║██╔══██║██╔══██║╚════██║██║██║╚██╗██║██║
+███████║╚██████╔╝██║  ██║██║  ██║███████║██║██║ ╚████║██║
+╚══════╝ ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝╚═╝╚═╝  ╚═══╝╚═╝
+
+     ███████╗██╗███╗   ██╗ ██████╗██╗   ██╗ █████╗ ███╗   ██╗
+     ██╔════╝██║████╗  ██║██╔════╝╚██╗ ██╔╝██╔══██╗████╗  ██║
+     ███████╗██║██╔██╗ ██║██║  ███╗╚████╔╝ ███████║██╔██╗ ██║
+     ╚════██║██║██║╚██╗██║██║   ██║ ╚██╔╝  ██╔══██║██║╚██╗██║
+     ███████║██║██║ ╚████║╚██████╔╝  ██║   ██║  ██║██║ ╚████║
+     ╚══════╝╚═╝╚═╝  ╚═══╝ ╚═════╝   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═══╝
+
+        Senior Software Engineer | Full Stack Developer | IoT Specialist
+                        </div>
+                    </div>
+
+                    <!-- Command History Area (Dynamic content) -->
+                    <div id="command-history" class="command-history">
+                        <!-- New commands and outputs will be added here -->
+                    </div>
+
+                    <!-- Command Input Line (Always visible at bottom) -->
+                    <div class="command-line">
+                        <span class="prompt">[suhasini@portfolio]~$</span>
+                        <input type="text" id="command-input" placeholder="Type 'help' for available commands..." autocomplete="off">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <div class="nav-menu">
+            <div class="nav-item" onclick="showSection('about')" data-command="whoami">
+                <span class="glitch" data-text="$ whoami">$ whoami</span>
+            </div>
+            <div class="nav-item" onclick="showSection('skills')" data-command="cat skills.json">
+                <span class="glitch" data-text="$ cat skills.json">$ cat skills.json</span>
+            </div>
+            <div class="nav-item" onclick="showSection('projects')" data-command="ls projects/">
+                <span class="glitch" data-text="$ ls projects/">$ ls projects/</span>
+            </div>
+            <div class="nav-item" onclick="showSection('experience')" data-command="./experience.sh">
+                <span class="glitch" data-text="$ ./experience.sh">$ ./experience.sh</span>
+            </div>
+            <div class="nav-item" onclick="showSection('contact')" data-command="sudo contact">
+                <span class="glitch" data-text="$ sudo contact">$ sudo contact</span>
+            </div>
+        </div>
+
+
+    </div>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
+
+<!-- 
+
+        <div id="about" class="content-section active">
+            <div class="section-header">
+                <div class="section-title">About.exe - Running...</div>
+                <div>📊 Status: Online</div>
+            </div>
+            <div class="section-content">
+                <div class="about-grid">
+                    <div class="stat-box fade-in">
+                        <span class="stat-number">4+</span>
+                        Years Experience
+                    </div>
+                    <div class="stat-box fade-in">
+                        <span class="stat-number">15+</span>
+                        Technologies Mastered
+                    </div>
+                    <div class="stat-box fade-in">
+                        <span class="stat-number">50K+</span>
+                        Lines of Code
+                    </div>
+                    <div class="stat-box fade-in">
+                        <span class="stat-number">100%</span>
+                        Passion for Innovation
+                    </div>
+                </div>
+                
+                <div class="code-block">
+                    <span class="terminal-prompt">suhasini@leena-ai:~$</span> cat bio.txt<br><br>
+                    Dynamic Senior Software Engineer with expertise in building scalable<br>
+                    authentication systems and cross-platform interfaces. Proven track<br>
+                    record of delivering high-impact solutions at Leena.ai, specializing<br>
+                    in React.js, TypeScript, and Node.js development.<br><br>
+                    
+                    Core competencies include enterprise-scale applications, IoT<br>
+                    integration, and cross-platform development. Passionate about<br>
+                    clean code, performance optimization, and mentoring junior<br>
+                    developers. Always eager to tackle complex technical challenges<br>
+                    and contribute to innovative projects.
+                </div>
+            </div>
+        </div>
+
+
+        <div id="skills" class="content-section">
+            <div class="section-header">
+                <div class="section-title">Skills.json - Loading...</div>
+                <div>🔧 Status: Active</div>
+            </div>
+            <div class="section-content">
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h3>Frontend Development</h3>
+                        <div class="skill-item">
+                            <span>React.js</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span>TypeScript</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span>Next.js</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span>Redux</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 88%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3>Backend Development</h3>
+                        <div class="skill-item">
+                            <span>Node.js</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 92%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span>Express.js</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 88%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span>MongoDB</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span>RESTful APIs</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 90%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3>IoT & Hardware</h3>
+                        <div class="skill-item">
+                            <span>Raspberry Pi</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span>Computer Vision</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span>Industrial Automation</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 70%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span>Sensor Integration</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 78%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3>DevOps & Tools</h3>
+                        <div class="skill-item">
+                            <span>Git</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span>Docker</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span>AWS</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 70%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span>CI/CD</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div id="projects" class="content-section">
+            <div class="section-header">
+                <div class="section-title">Projects/ - Directory Listing</div>
+                <div>🚀 Status: Deployed</div>
+            </div>
+            <div class="section-content">
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-header">
+                            Facial Recognition System
+                        </div>
+                        <div class="project-content">
+                            <p>Advanced computer vision system using OpenCV and Python for real-time facial detection and recognition. Integrated with React.js frontend for user management.</p>
+                            <div class="tech-stack">
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">OpenCV</span>
+                                <span class="tech-tag">React.js</span>
+                                <span class="tech-tag">Node.js</span>
+                            </div>
+                            <div class="interactive-demo">
+                                <div class="demo-placeholder">
+                                    <div class="demo-title">🎥 Live Demo</div>
+                                    <div>Click to view facial recognition demo</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-header">
+                            Industrial Dashboard
+                        </div>
+                        <div class="project-content">
+                            <p>Real-time industrial monitoring dashboard with IoT sensor integration, data visualization, and alert systems for manufacturing environments.</p>
+                            <div class="tech-stack">
+                                <span class="tech-tag">React.js</span>
+                                <span class="tech-tag">TypeScript</span>
+                                <span class="tech-tag">IoT Sensors</span>
+                                <span class="tech-tag">WebSocket</span>
+                            </div>
+                            <div class="interactive-demo">
+                                <div class="demo-placeholder">
+                                    <div class="demo-title">📊 Live Dashboard</div>
+                                    <div>Click to view real-time data</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-header">
+                            Authentication System
+                        </div>
+                        <div class="project-content">
+                            <p>Enterprise-grade authentication system with JWT, OAuth2, and multi-factor authentication. Built for scalability and security compliance.</p>
+                            <div class="tech-stack">
+                                <span class="tech-tag">Node.js</span>
+                                <span class="tech-tag">JWT</span>
+                                <span class="tech-tag">OAuth2</span>
+                                <span class="tech-tag">MongoDB</span>
+                            </div>
+                            <div class="interactive-demo">
+                                <div class="demo-placeholder">
+                                    <div class="demo-title">🔐 Auth Demo</div>
+                                    <div>Click to test authentication flow</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-header">
+                            Cross-Platform App
+                        </div>
+                        <div class="project-content">
+                            <p>React Native application with shared business logic, supporting iOS, Android, and web platforms with consistent user experience.</p>
+                            <div class="tech-stack">
+                                <span class="tech-tag">React Native</span>
+                                <span class="tech-tag">TypeScript</span>
+                                <span class="tech-tag">Redux</span>
+                                <span class="tech-tag">Firebase</span>
+                            </div>
+                            <div class="interactive-demo">
+                                <div class="demo-placeholder">
+                                    <div class="demo-title">📱 App Preview</div>
+                                    <div>Click to view app screenshots</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div id="experience" class="content-section">
+            <div class="section-header">
+                <div class="section-title">Experience.sh - Executing...</div>
+                <div>💼 Status: Running</div>
+            </div>
+            <div class="section-content">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <h3>Senior Software Engineer</h3>
+                            <h4>Leena.ai</h4>
+                            <p class="timeline-date">2022 - Present</p>
+                            <p>Leading development of scalable authentication systems and cross-platform interfaces. Mentoring junior developers and architecting enterprise solutions.</p>
+                            <div class="tech-stack">
+                                <span class="tech-tag">React.js</span>
+                                <span class="tech-tag">Node.js</span>
+                                <span class="tech-tag">TypeScript</span>
+                                <span class="tech-tag">MongoDB</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <h3>Software Engineer</h3>
+                            <h4>TechCorp Solutions</h4>
+                            <p class="timeline-date">2020 - 2022</p>
+                            <p>Developed IoT applications and industrial automation systems. Worked with Raspberry Pi, computer vision, and sensor integration.</p>
+                            <div class="tech-stack">
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">IoT</span>
+                                <span class="tech-tag">Computer Vision</span>
+                                <span class="tech-tag">React.js</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <h3>Junior Developer</h3>
+                            <h4>StartupXYZ</h4>
+                            <p class="timeline-date">2019 - 2020</p>
+                            <p>Built full-stack web applications and learned modern development practices. Contributed to multiple client projects.</p>
+                            <div class="tech-stack">
+                                <span class="tech-tag">JavaScript</span>
+                                <span class="tech-tag">Node.js</span>
+                                <span class="tech-tag">Express.js</span>
+                                <span class="tech-tag">MongoDB</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="terminal-input">
+            <div class="input-line">
+                <span class="prompt">[suhasini@portfolio]~$</span>
+                <input type="text" id="command-input" placeholder="Type 'help' for available commands..." autocomplete="off">
+            </div>
+        </div>
+
+        <div class="status-bar">
+            <div class="status-left">About.exe - Running...</div>
+            <div class="status-right">Status: Online</div>
+        </div>
+
+        <div class="qr-section">
+            <div class="qr-container">
+                <div class="qr-item">
+                    <div class="qr-code">
+                        <div class="qr-placeholder">📱</div>
+                    </div>
+                    <div class="qr-label">Portfolio QR</div>
+                </div>
+                <div class="qr-item">
+                    <div class="qr-code">
+                        <div class="qr-placeholder">📧</div>
+                    </div>
+                    <div class="qr-label">Contact QR</div>
+                </div>
+                <div class="qr-item">
+                    <div class="qr-code">
+                        <div class="qr-placeholder">🔗</div>
+                    </div>
+                    <div class="qr-label">LinkedIn QR</div>
+                </div>
+            </div>
+        </div>
+ -->
