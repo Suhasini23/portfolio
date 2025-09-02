@@ -973,3 +973,24 @@
         });
     }
 })();
+
+// Pause contact orbit animations on hover
+document.addEventListener('DOMContentLoaded', function() {
+    const contactItems = document.querySelectorAll('.contact-item');
+    
+    contactItems.forEach(item => {
+        const bubble = item.querySelector('.contact-bubble');
+        
+        if (bubble) {
+            bubble.addEventListener('mouseenter', function() {
+                // Pause the orbital animation
+                item.style.animationPlayState = 'paused';
+            });
+            
+            bubble.addEventListener('mouseleave', function() {
+                // Resume the orbital animation
+                item.style.animationPlayState = 'running';
+            });
+        }
+    });
+});

@@ -1409,6 +1409,38 @@ a {
     box-shadow: 0 0 20px rgba(100, 255, 218, 0.5);
 }
 
+/* Pause orbital animations on hover */
+.contact-item.email-orbit:hover {
+    animation-play-state: paused;
+}
+
+.contact-item.github-orbit:hover {
+    animation-play-state: paused;
+}
+
+.contact-item.linkedin-orbit:hover {
+    animation-play-state: paused;
+}
+
+/* Pause orbital animations when hovering over the bubble */
+.contact-bubble:hover ~ .contact-item.email-orbit,
+.contact-bubble:hover ~ .contact-item.github-orbit,
+.contact-bubble:hover ~ .contact-item.linkedin-orbit {
+    animation-play-state: paused;
+}
+
+/* Alternative approach: pause when hovering over the contact item */
+.contact-item:hover.email-orbit,
+.contact-item:hover.github-orbit,
+.contact-item:hover.linkedin-orbit {
+    animation-play-state: paused;
+}
+
+/* Also pause bubble float animation on hover */
+.contact-bubble:hover {
+    animation-play-state: paused;
+}
+
 .contact-emoji {
     font-size: 24px;
     animation: emojiSpin 4s ease-in-out infinite;
